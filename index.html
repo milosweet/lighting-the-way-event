@@ -126,16 +126,44 @@
         Location: F131 Lobby
       </div>
 
-      <a class="button primary" id="outlook" href="https://outlook.office.com/calendar/action/compose?subject=Sarcoma%20Awareness%20Month%20-%20Lighting%20the%20Way%20Together&startdt=2026-07-15T14%3A00%3A00%2B02%3A00&enddt=2026-07-15T15%3A00%3A00%2B02%3A00&location=F131%20Lobby" target="_blank" rel="noopener">Add to Outlook Calendar</a>
-      <a class="button secondary" href="event.ics">Add via calendar file (.ics)</a>
+      <a class="button primary" id="btn-outlook" href="https://outlook.office.com/calendar/action/compose?subject=Sarcoma%20Awareness%20Month%20-%20Lighting%20the%20Way%20Together&startdt=2026-07-15T14%3A00%3A00%2B02%3A00&enddt=2026-07-15T15%3A00%3A00%2B02%3A00&location=F131%20Lobby" target="_blank" rel="noopener">Add to Outlook Calendar</a>
+      <a class="button secondary" id="btn-ics" href="event.ics">Add via calendar file (.ics)</a>
       <a class="button tertiary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sarcoma%20Awareness%20Month%20-%20Lighting%20the%20Way%20Together&dates=20260715T120000Z/20260715T130000Z&location=F131%20Lobby" target="_blank" rel="noopener">Add to Google Calendar</a>
 
-      <p class="note">
+      <p class="note" id="note">
         For Outlook users, tap <strong>Add to Outlook Calendar</strong>. If your phone does not open Outlook with the event details,
         use <strong>Add via calendar file</strong> instead — this works on iPhone (Apple Calendar), Android and desktop.
       </p>
       <p class="small">Resonate Comms · Sarcoma Awareness Month</p>
     </section>
   </main>
+
+  <script>
+    // On phones, the Outlook web "compose" link opens the Outlook app but does
+    // NOT create the event (a known iOS/Android limitation). So on mobile the
+    // primary button uses the .ics file, which adds the event straight to the
+    // phone's default calendar — including a work Outlook / Exchange account.
+    (function () {
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      if (!isIOS && !isAndroid) return; // desktop keeps the web-Outlook behaviour
+
+      var btn = document.getElementById("btn-outlook");
+      var note = document.getElementById("note");
+      var outlookWebUrl = btn.getAttribute("href");
+
+      btn.setAttribute("href", "event.ics");
+      btn.removeAttribute("target");
+      btn.textContent = "Add to my calendar";
+
+      note.innerHTML =
+        'Tap <strong>Add to my calendar</strong> and, if asked, choose your work ' +
+        '(Outlook / Exchange) calendar. ' +
+        'Prefer Outlook on the web? <a href="' + outlookWebUrl + '" target="_blank" ' +
+        'rel="noopener">open it here</a> (works best on a computer).';
+    })();
+  </script>
 </body>
 </html>
