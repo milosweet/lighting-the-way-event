@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Resonate Comms//QR Calendar Event//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ea5e0b5c-9891-4b20-a918-b54bf37c4f58@resonatecomms.co.uk
+DTSTAMP:20260630T100206Z
+DTSTART:20260715T120000Z
+DTEND:20260715T130000Z
+SUMMARY:Sarcoma Awareness Month - Lighting the Way Together
+LOCATION:F131 Lobby
+DESCRIPTION:Lighting the Way Together - Sarcoma Awareness Month. 14:00-15:00
+  CEST (Paris time). Location: F131 Lobby.
+END:VEVENT
+END:VCALENDAR
